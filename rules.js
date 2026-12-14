@@ -20,6 +20,10 @@ const rules = {
     if (/\s/.test(address)) return "Take out the space.";
     if (!parts[0]) return "Add the part before the @.";
     if (!parts[1]) return "Add the part after the @.";
+    const oddBefore = [...parts[0]].find((sign) => !/[\w.!#$%&'*+/=?^`{|}~-]/.test(sign));
+    if (oddBefore) return `Check the “${oddBefore}” before the @.`;
+    const oddAfter = [...parts[1]].find((sign) => /[^\p{L}\p{M}\p{N}.-]/u.test(sign));
+    if (oddAfter) return `Check the “${oddAfter}” after the @.`;
     if (!parts[1].includes(".")) return "Add the ending, such as .com.";
     if (!/^[^.]+(\.[^.]+)+$/.test(parts[1])) return "Check the dots after the @.";
     return "";

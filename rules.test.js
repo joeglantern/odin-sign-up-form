@@ -20,6 +20,9 @@ test("email says which part is wrong", () => {
   bad("email", "@c.com", /before the @/);
   bad("email", "a@", /after the @/);
   bad("email", "a@example", /ending/);
+  bad("email", "a,b@example.com", /Check the “,” before the @/);
+  bad("email", "a@exa_mple.com", /Check the “_” after the @/);
+  good("email", "a_b@münchen.de");
   for (const address of ["a@.com", "a@b..com", "a@b.com."]) bad("email", address, /dots/);
 });
 

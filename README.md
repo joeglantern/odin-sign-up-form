@@ -1,5 +1,7 @@
 # Sign-up form
 
+Live: https://joeglantern.github.io/odin-sign-up-form/
+
 A sign-up page for a made-up kite club. Each field has a kite, which leaves the sand when the field is right.
 
 The rules are in `rules.js`, the page is in `form.js`. Run the tests with `node --test`.
