@@ -3,7 +3,6 @@
   --quiet: #52605e;
   --line: #7d8a88;
   --sky: #bfe0ea;
-  --sand: #e3c48f;
   --marigold: #f2b01e;
   --error: #b3261e;
   --focus: #1f5fbf;
@@ -36,7 +35,7 @@ body {
   top: 0;
   height: 100vh;
   overflow: hidden;
-  background: var(--sky);
+  background: var(--sky) url("beach.webp") 50% 40% / cover;
 }
 
 .kite {
@@ -74,19 +73,29 @@ body {
   position: relative;
 }
 
-.first { --x: 3%; --low: 81%; --high: 6%; }
-.last { --x: 19%; --low: 85%; --high: 46%; }
-.mail { --x: 35%; --low: 80%; --high: 3%; }
-.phone { --x: 52%; --low: 85%; --high: 55%; }
-.secret { --x: 68%; --low: 81%; --high: 8%; }
-.again { --x: 84%; --low: 83%; --high: 41%; --size: 12%; }
+.first { --x: 3%; --low: 74%; --high: 6%; }
+.last { --x: 19%; --low: 79%; --high: 42%; }
+.mail { --x: 35%; --low: 73%; --high: 3%; }
+.phone { --x: 52%; --low: 79%; --high: 43%; }
+.secret { --x: 68%; --low: 74%; --high: 8%; }
+.again { --x: 84%; --low: 77%; --high: 40%; --size: 12%; }
 
-.sand {
+.credit {
   position: absolute;
   inset: auto 0 0;
-  width: 100%;
-  height: 12%;
-  fill: var(--sand);
+  max-width: none;
+  margin: 0;
+  padding: 0 1rem;
+  color: #ffffff;
+  background: rgb(34 48 47 / 78%);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.credit a {
+  display: inline-block;
+  padding-block: 0.75rem;
+  color: inherit;
 }
 
 .logo {
@@ -225,6 +234,11 @@ label {
   }
 }
 
+.credit a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+}
+
 .show input:focus-visible,
 .join:focus-visible {
   outline: 3px solid var(--focus);
@@ -250,25 +264,26 @@ label {
 
   .sky {
     position: relative;
-    height: 13rem;
+    height: 16rem;
+    background-position: 50% 55%;
   }
 
   .kite {
-    width: calc(var(--size, 14%) * 0.72);
+    width: min(calc(var(--size, 14%) * 0.72), 2.75rem);
   }
 
   .logo {
-    inset: 34% 0 auto;
+    inset: 30% 0 auto;
     padding: 0.5rem 1rem;
     font-size: 2rem;
   }
 
-  .first { --low: 68%; --high: 5%; }
-  .last { --low: 72%; --high: 4%; }
-  .mail { --low: 67%; --high: 6%; }
-  .phone { --low: 73%; --high: 3%; }
-  .secret { --low: 68%; --high: 7%; }
-  .again { --low: 70%; --high: 5%; }
+  .first { --low: 56%; --high: 5%; }
+  .last { --low: 57%; --high: 4%; }
+  .mail { --low: 55%; --high: 6%; }
+  .phone { --low: 57%; --high: 3%; }
+  .secret { --low: 56%; --high: 7%; }
+  .again { --low: 57%; --high: 5%; }
 
   .main {
     padding-block: 2rem;
